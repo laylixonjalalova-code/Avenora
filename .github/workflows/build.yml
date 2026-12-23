@@ -1,0 +1,26 @@
+name: Build AVENORA jar
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip source
+        run: unzip -q AVENORA*.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2'
+      - name: Build
+        working-directory: avenora42
+        run: gradle build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avenora-jar
+          path: avenora42/build/libs/*.jar
